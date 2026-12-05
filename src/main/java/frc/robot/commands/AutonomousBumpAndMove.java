@@ -5,6 +5,7 @@ import frc.robot.subsystems.Drivetrain;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj.xrp.XRPRangefinder;
 
+
 public class AutonomousBumpAndMove extends Command {
     private boolean isFinished;
     private STATES currentState;
