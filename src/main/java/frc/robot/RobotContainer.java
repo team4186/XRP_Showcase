@@ -13,10 +13,10 @@ import frc.robot.commands.AutonomousDistance;
 import frc.robot.commands.AutonomousTime;
 import frc.robot.subsystems.Arm;
 import frc.robot.subsystems.Drivetrain;
-import edu.wpi.first.wpilibj.xrp.XRPRangefinder;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj.xrp.XRPOnBoardIO;
+import edu.wpi.first.wpilibj.xrp.XRPRangefinder;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.PrintCommand;
@@ -50,7 +50,6 @@ public class RobotContainer {
     configureButtonBindings();
   }
 
-
   /**
    * Use this method to define your button->command mappings. Buttons can be created by
    * instantiating a {@link GenericHID} or one of its subclasses ({@link
@@ -81,12 +80,10 @@ public class RobotContainer {
     // Setup SmartDashboard options
     m_chooser.setDefaultOption("Auto Routine Distance", new AutonomousDistance(m_drivetrain));
     m_chooser.addOption("Auto Routine Time", new AutonomousTime(m_drivetrain));
-
-    m_chooser.addOption("Bump and Move Command", new AutonomousBumpAndMove(m_drivetrain, m_rangefinder));
-
+    m_chooser.addOption("AUTO_BumpAndMove", new AutonomousBumpAndMove(m_drivetrain, m_rangefinder));
+    m_chooser.addOption("AUTO_BumpAndMove_Custom", new AutonomousBumpAndMove(m_drivetrain, m_rangefinder, 3.0, 20.0));
     SmartDashboard.putData(m_chooser);
   }
-
 
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
@@ -105,5 +102,6 @@ public class RobotContainer {
   public Command getArcadeDriveCommand() {
     return new ArcadeDrive(
         m_drivetrain, () -> -m_controller.getRawAxis(1), () -> -m_controller.getRawAxis(2));
+
   }
 }
